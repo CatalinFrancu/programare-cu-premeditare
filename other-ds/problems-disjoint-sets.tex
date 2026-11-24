@@ -79,7 +79,7 @@ Este suficient să folosim un vector în plus, \ccode{end[]}, în care $end[i]$ 
 $\bullet$
 \hyperref[code:colorful-array]{sursă}
 
-Putem să procesăm operațiile în ordine cronologică, dar problema devine una clasică de arbori de intervale cu actualizări pe interval și interogări punctuale. Pe fiecare nod reținem ultima vopsire care a acoperit întregul interval subîntins. La vopsirea unui interval, notăm ID-ul operației pe toate nodurile în care se descompune intervalul. Pentru a tipări vectorul final, facem cîte o interogare pe fiecare poziție. Răspunsul la o interogare este ID-ul maxim al unei operații notat pe oricare dintre strămoșii poziției. Complexitatea este, desigur, $\bigoh((n + q) \log n)$.
+Putem să procesăm operațiile în ordine cronologică, dar problema devine una clasică de arbori de intervale cu actualizări pe interval și interogări punctuale. Pe fiecare nod reținem ultima vopsire care a acoperit întregul interval subîntins. La vopsirea unui interval, notăm ID-ul operației pe toate nodurile în care se descompune intervalul. Pentru a tipări vectorul final, facem cîte o interogare pe fiecare poziție. Răspunsul la o interogare este ID-ul maxim al unei operații notat pe oricare dintre strămoșii poziției. Și mai elegant, putem propaga culorile de la rădăcină spre frunze în timp $\bigoh(n)$. Complexitatea este, desigur, $\bigoh((n + q) \log n)$.
 
 Soluția cu DSF obține o complexitate mai bună, $\bigoh((n + q) \log^{*} n)$, procesînd operațiile în ordine inversă. Să observăm că:
 

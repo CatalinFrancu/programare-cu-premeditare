@@ -171,7 +171,7 @@ Iată și o soluție în timp liniar. Mi se pare mai simplă, căci folosește d
 
   \item Rulăm un DFS în care menținem o stivă explicită de noduri în curs de vizitare. Concret, la intrarea în nodul $u$ la adîncime $d[u]$ notăm $st[d[u]] = u$.
 
-  \item La intrarea în nodul $v$, procesăm toate interogările $(v, p)$. Al $p$-lea strămoș al lui $v$ este $st[d[v] - p]$ (dacă există). Înlocuim fiecare $p$ cu acest strămoș.
+  \item La intrarea în nodul $v$, procesăm toate interogările $(v, p)$. Al $p$-lea strămoș al lui $v$ este $st[d[v] - p]$ (dacă există). Înlocuim fiecare $v$ cu acest strămoș.
 \end{itemize}
 
 Astfel, după un prim DFS, toate interogările au luat forma: cîți descendenți are nodul $v$ la adîncime $p$? Vom scădea 1 pentru a răspunde la cerința problemei. Putem răspunde la aceste întrebări cu un al doilea DFS.
