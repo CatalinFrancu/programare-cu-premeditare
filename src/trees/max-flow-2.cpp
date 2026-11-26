@@ -12,7 +12,7 @@ struct cell {
 // încep în u și alta pentru căile care se termină în u.
 struct node {
   int adj;
-  int path_begin, path_end; // pointers to list of nodes
+  int path_begin, path_end; // pointeri la listele de noduri
   int start, finish;
 };
 

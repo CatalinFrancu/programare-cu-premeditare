@@ -45,6 +45,24 @@ Soluția corectă este să unificăm poziții. Dacă două poziții $a_i = x$ ș
 \end{itemize}
 
 
+\subsection{Problema Binary Chess (IIOT 2023-2024 runda 1)}
+\label{problem:binary-chess}
+
+\href{https://kilonova.ro/problems/1936}{enunț}
+$\bullet$
+\hyperref[code:binary-chess]{sursă}
+
+Limitările asupra atacurilor între piese au clar legătură cu coliniaritatea. Așadar, să considerăm două cîmpuri ocupate situate pe aceeași linie. Nu putem așeza un turn și un nebun în aceste cîmpuri, deoarece turnul ar ataca nebunul. Este însă permis să așezăm două turnuri sau doi nebuni. Printr-un argument similar, și dacă două cîmpuri se află pe aceeași coloană sau diagonală trebuie neapărat să le ocupăm cu piese de același tip.
+
+Aceasta înseamnă că putem privi tabla ca pe un graf, în care nodurile sînt cîmpurile ocupate, iar două cîmpuri sînt legate printr-o muchie dacă se află pe aceeași linie, coloană sau diagonală. Dacă în acest graf există $k$ componente conexe, atunci răspunsul este $2^k$, deoarece avem două moduri de a ocupa fiecare componentă conexă (doar cu turnuri sau doar cu nebuni).
+
+Pentru implementare, procedăm ca și la problema Road Construction: pornim cu un graf gol și instanțiem pădurea de mulțimi disjuncte cu $n$ noduri izolate. Apoi adăugăm muchiile și facem unificările. Interesant este cum identificăm aceste muchii. Soluția naivă este $\bigoh(n^2)$: pentru fiecare pereche de puncte, testăm dacă sînt coliniare.
+
+O soluție mai eficientă este să procesăm întîi muchiile orizontale. Pentru aceasta, pur și simplu sortăm punctele după linie. Acum observăm că nu este necesar să trasăm muchii între toate perechile de cîmpuri coliniare, ci doar între cele consecutive după sortare, căci este suficient pentru determinarea conexității. Apoi procedăm similar pentru muchiile verticale, diagonale și antidiagonale.
+
+Soluția inclusă nu duplică deloc cod. Ea declară patru funcții de cîte o linie (comparatorii pentru sortare), apoi o singură funcție care primește comparatorul ca argument și îl utilizează întîi pentru sortare, apoi pentru compararea perechilor consecutive.
+
+
 \subsection{Problema Parking (Codeforces)}
 \label{problem:parking}
 
