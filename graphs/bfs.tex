@@ -1,0 +1,20 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{Parcurgerea în lățime}
+
+La acest capitol, teoria este încă în lucru.
+
+În esență, \textbf{parcurgerea în lățime} (engl. \textit{breadth-first search}, abreviat \textit{BFS}) a unui graf fără costuri pe muchii are scopul de a calcula pentru fiecare nod al grafului distanța sa de un nod ales, numit \textbf{sursă}.
+
+Implementarea folosește o coadă. Invariantul fundamental al acestei cozi este că la orice moment distanțele calculate ale nodurilor din coadă iau doar două valori, să le spunem $k$ și $k+1$. Doar după ce terminăm de explorat nodurile la distanță $k$ vom trece la cele de distanță $k+1$, ceea ce poate duce la apariția în coadă a unor noduri de distanță $k+2$.
+
+\section{Caz particular: 0-1 BFS}
+
+Dacă muchiile au cost 0 sau 1, putem în continuare să folosim o coadă, mai exact un deque (coadă dublă). La relaxarea unei muchii $(u,v)$ de cost 1, vom adăuga nodul $v$ la sfîrșitul cozii. În schimb, la relaxarea unei muchii $(u,v)$ de cost 0, vom adăuga nodul $v$ la începutul cozii. Practic, $v$ va fi următorul nod evaluat. Această implementare menține invariantul descris mai sus. În practică, prima parte a cozii (cea în care nodurile au distanța $k$) funcționează ca o stivă.
+
+Articolul de pe \href{https://cp-algorithms.com/graph/01_bfs.html}{CP Algorithms} conține o implementare minimală.
+
+Vom menționa cazul special în care fiecare nod poate exista în coadă de două ori. Aceasta se petrece cînd de la distanța $k$ găsim inițial o muchie de cost 1 către un nod pe care îl etichetăm cu distanța $k+1$, dar ulterior găsim o cale formată doar din muchii de cost 0 către același nod.
+
+\end{document}

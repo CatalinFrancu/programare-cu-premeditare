@@ -106,13 +106,7 @@ Discuție: cum se comportă algoritmul lui Dijkstra pe grafuri cu cicluri negati
 
 \section{Caz particular: BFS}
 
-Putem vedea BFS (și Lee) ca pe un caz particular de distanțe în grafuri, în care toate muchiile au cost 1. Atunci putem înlocui coada de priorități cu o coadă normală, căci la orice moment distanțele din coadă vor avea ordinea $k, \dots, k, k + 1, \dots, k + 1$. Complexitatea este, așa cum știam, $\bigoh(m + n)$.
-
-\section{Caz particular: 0-1 BFS}
-
-Dacă muchiile au cost 0 sau 1, putem în continuare să folosim o simplă coadă, mai exact un deque. La relaxarea unei muchii $(u,v)$ de cost 1, vom adăuga nodul $v$ la sfîrșitul cozii. În schimb, la relaxarea unei muchii $(u,v)$ de cost 0, vom adăuga nodul $v$ la începutul cozii. Practic, $v$ va fi următorul nod evaluat.
-
-Articolul de pe \href{https://cp-algorithms.com/graph/01_bfs.html}{CP Algorithms} conține o implementare minimală.
+Putem vedea BFS (și Lee și 0-1 BFS) ca cazuri particular de distanțe în grafuri, în care toate muchiile au cost 1. Atunci putem înlocui coada de priorități cu o coadă normală, căci la orice moment distanțele din coadă vor avea ordinea $k, \dots, k, k + 1, \dots, k + 1$. Complexitatea este, așa cum știam, $\bigoh(m + n)$.
 
 \section{Caz particular: costuri mici}
 

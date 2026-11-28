@@ -1,0 +1,239 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Probleme}
+
+\subsection{Problema Message Route (CSES)}
+\label{problem:message-route}
+
+\href{https://cses.fi/problemset/task/1667}{enunț}
+$\bullet$
+\hyperref[code:message-route]{surse}
+
+Problema este educațională. Ea ne cere să aflăm cel mai scurt drum (nu doar lungimea, ci și calea) într-un graf neorientat, fără costuri pe muchii.
+
+Merită discutat un singur detaliu de implementare. Parcurgerea naturală pornește din sursă (nodul 1) și explorează pînă găsește nodul $n$. Pe fiecare nod stocăm părintele, adică nodul care l-a descoperit. Dar atunci cum găsim la final calea efectivă? Dacă pornim din nodul $n$ și mergem din părinte în părinte pînă la nodul 1, vom parcurge calea în ordine inversă. Nu este nimic grav: putem căuta calea recursiv sau o putem colecta în ordine inversă și întoarce pe dos la final. Dar este mai elegant să pornim BFS-ul din nodul $n$. Atunci, odată ce ajungem la 1, doar mergem din părinte în părinte pînă la $n$ și reconstituim calea direct în ordinea corectă.
+
+O a treia posibilitate este să nu stocăm deloc părinții, ci doar distanțele, tot raportate la nodul $n$. Dacă nodul 1 are distanța $k$, vom căuta un vecin al său care are distanța $k-1$, apoi un vecin al acestuia care are distanța $k-2$ etc.
+
+Am inclus două surse, una cu structuri de date proprii (liste, cozi) și una care folosește STL. Pe evaluatorul CSES, prima este cam de două ori mai rapidă.
+
+
+\subsection{Problema Labyrinth (CSES)}
+\label{problem:labyrinth}
+
+\href{https://cses.fi/problemset/task/1193}{enunț}
+$\bullet$
+\hyperref[code:labyrinth]{surse}
+
+Și această problemă este clasică, de găsire a unui drum de lungime minimă, de această dată în matrice. O rezolvăm cu algoritmul lui Lee, care este exact un BFS adaptat la un tip particular de graf. Nodurile sînt acum coordonate (linie, coloană), deci coada BFS-ului conține coordonate.
+
+
+\subsection{Problema Graph Girth (CSES)}
+\label{problem:graph-girth}
+
+\href{https://cses.fi/problemset/task/1707}{enunț}
+$\bullet$
+\hyperref[code:graph-girth]{sursă}
+
+Observăm că aici limitele pentru $n$ și $m$ sînt mici și permit o soluție în $\bigoh(mn)$. Așadar, ne putem pune pentru fiecare nod întrebarea: care este cel mai scurt ciclu care trece prin acest nod?
+
+Problema fiind una de număr minim de muchii, să facem un BFS din fiecare nod. Fie rădăcina curentă $s$. Ori de cîte ori explorăm un nod, să-i spunem $u$, și găsim o muchie către un nod $v$ deja explorat, aceasta înseamnă că putem închide ciclul $s \rightsquigarrow u \to v \rightsquigarrow s$, de lungime $d[u] + d[v] + 1$. Remarcăm că este posibil ca ciclul să nu fie simplu dacă drumurile $s \rightsquigarrow u$ și $s \rightsquigarrow v$ au un prefix comun. Dar algoritmul va funcționa oricum. Fie $p$ ultimul nod comun de pe cele două căi. Cînd vom face un BFS din $p$ vom găsi ciclul $p \rightsquigarrow u \to v \rightsquigarrow p$, care de această dată va fi simplu (și mai scurt).
+
+Merită subliniat un detaliu de implementare din cauza căruia nu am trecut toate testele din prima. Nu putem opri BFS-ul din $s$ imediat ce depistăm un ciclu, chiar dacă explorăm nodurile în ordinea lungimii. Dacă nodul $u$ are distanța de sursă $k$, el poate avea muchii spre alte noduri cu distanțe $k$ sau $k+1$ (și una spre părintele de distanță $k-1$). Cînd îi explorăm vecinii lui $k$, este posibil ca prima muchie să fie spre un nod de distanță $k+1$, ceea ce ne face să raportăm un ciclu de lungime $k + (k+1) + 1 = 2k+2$. Dar ulterior putem găsi și o muchie spre un nod de distanță $k$, ceea ce ne oferă un ciclu de lungime $2k+1$.
+
+De aceea, odată găsit un prim ciclu închis de un nod $u$ aflat la distanța $k$, este necesar să parcurgem toate celelalte noduri aflate la distanța $k$ înainte să ne oprim. Și mai simplu, putem explora graful complet, pînă cînd coada se golește. Complexitatea asimptotică nu se schimbă.
+
+
+\subsection{Problema Monsters (CSES)}
+\label{problem:monsters}
+
+\href{https://cses.fi/problemset/task/1194}{enunț}
+$\bullet$
+\hyperref[code:monsters]{sursă}
+
+Problema se rezolvă direct cu algoritmul lui Lee. Singura dificultate este cum să găsim celulele în care eroul poate ajunge înaintea monștrilor. Soluția este să rulăm întîi un \textbf{BFS multisursă} din pozițiile monștrilor ca să aflăm, pentru fiecare celulă, timpul minim pînă cînd oricare monstru poate ajunge acolo. Un BFS multisursă pur și simplu inițializează coada cu multiple noduri aflate la distanță 0, nu doar cu unul.
+
+Apoi rulăm un BFS din poziția eroului, permițîndu-i să meargă doar pe acele celule în care poate ajunge mai repede decît monștrii.
+
+
+\subsection{Problema Weak Memory (Codeforces)}
+\label{problem:weak-memory}
+
+\href{https://codeforces.com/contest/187/problem/C}{enunț}
+$\bullet$
+\hyperref[code:weak-memory]{surse}
+
+La prima vedere, problema nu are nicio legătură cu distanțele minime. Dar o putem recunoaște ca problemă de conectivitate. Dacă $q = 0$, ghizii sînt complet inaccesibili unul dintr-altul. Dacă $q=1$, avem măcar speranța că există un lanț format doar din ghizi de la $s$ la $t$. Pe măsură ce $q$ crește, diferite perechi de ghizi încep să se unifice. Dacă îl mărim pe $q$ suficient, vom ajunge la momentul în care unificăm destui ghizi încît $s$ și $t$ să ajungă în aceeași componentă conexă. Acesta este răspunsul la problemă. (Mai există și cazul în care $t$ este pur și simplu inaccesibil din $s$, iar răspunsul este -1.)
+
+O soluție brută, în $\bigoh(n^2 \log^{*} n)$, îl caută pe $q$ în mod liniar. Dar putem îmbunătăți această soluție pînă la $\bigoh(n \log n \log^{*} n)$ căutîndu-l binar pe $q$. Nu uitați să vă asigurați că funcția în care căutăm binar este monotonă. În acest caz, pentru un $q$ ales, funcția are valoarea 1 dacă putem ajunge de la $s$ la $t$ și 0 în caz contrar. Este clar că dacă un $q$ permite existența unui drum, cu atît mai mult orice valoare $q' > q$ va fi bună. Deci funcția este treaptă, iar căutarea binară este corectă.
+
+Concret, cum testăm conectivitatea pentru un $q$ dat? Facem un BFS multisursă pornind din toți ghizii, dar și din $t$. Oprim BFS-ul la adîncime $q$. Pentru fiecare nod, notăm ghidul care l-a descoperit (cel mai apropiat). Dacă un nod $u$, descoperit de ghidul $a$ și aflat la distanță $d_u$ de acesta, întîlnește un vecin $v$ deja explorat, descoperit de ghidul $b$ și aflat la distanță $d_v$ de acesta, și dacă $d_u + d_v + 1 \leq q$, atunci tocmai am găsit o cale de la $a$ la $b$, deci putem unifica acești ghizi folosind o pădure de mulțimi disjuncte. La final, testăm dacă $s$ și $t$ fac parte din aceeași mulțime.
+
+Dar iată și o soluție în $O(n \log^{*} n)$ care face un singur BFS. Din algoritmul de mai sus observăm că noi ne oprim la adîncime $q$ doar pentru că pe aceea ne-am propus să o testăm în pasul curent al căutării binare. Dar putem și să lăsăm BFS-ul să ruleze complet. Pentru fiecare muchie explorată, notăm dacă unește vreo pereche de ghizi și, dacă da, care este distanța între acei doi ghizi.
+
+La finalul BFS-ului colectăm toate muchiile care unesc ghizi și le sortăm după distanța dintre ghizi. Acum inițializăm pădurea de mulțimi disjuncte și începem să procesăm muchiile, unificînd cei doi ghizi pentru fiecare muchie. Ne oprim cînd (și dacă) $s$ și $t$ ajung în aceeași mulțime. Ultima muchie adăugată ne arată exact distanța $q$ necesară pentru a conecta suficienți ghizi ca să putem ajunge de la $s$ la $t$.
+
+
+\subsection{Problema Swap Game (CSES)}
+\label{problem:swap-game}
+
+\href{https://cses.fi/problemset/task/1670}{enunț}
+$\bullet$
+\hyperref[code:swap-game]{surse}
+
+Este important să recunoaștem problemele de BFS și atunci cînd ele nu sînt formulate într-un graf explicit (sau reprezentări fățișe cum ar fi o matrice de camere).
+
+În problema de față, trebuie să rezolvăm un joc în care pornim dintr-o \textbf{stare inițială} (sau poziție inițială), avem voie să facem anumite \textbf{mutări} și trebuie să ajungem într-o \textbf{stare finală} din cît mai puține mutări. Aceste cerințe definesc un \textbf{graf implicit}, așa cum este cazul în multe jocuri logice. Stările corespund nodurilor, iar mutările corespund muchiilor. Pornind din nodul corespunzător poziției inițiale și explorăm graful cu BFS pentru a ajunge în poziția finală pe drumul cel mai scurt.
+
+Cartea include și alte probleme din această sferă (\hyperref[problem:inversion-sort]{Inversion Sort}, \hyperref[problem:four-chips]{Four Chips}). Acelea se regăsesc în capitolul de ranguri ale permutărilor și ale combinărilor, pentru că parte din rezolvarea acestui gen de probleme este să găsim o mapare simplă în memorie a pozițiilor posibile.
+
+\subsubsection*{Reprezentare în baza 9}
+
+Pentru Swap Game, noi trebuie să găsim un mod de a reduce o poziție la un cod numeric, ca să putem stoca informații despre pozițiile vizitate în formă vectorială. Să observăm că orice poziție poate fi codificată printr-un număr de 9 cifre în baza 9: concatenăm cele 9 cifre și le decrementăm ca să aibă valori între 0 și 8. Dacă indexăm pozițiile astfel, obținem indici între 0 și $9^9 - 1 \approx \np{388000000}$. Nu ne permitem să stocăm un întreg per poziție, dar ne permitem un bit per poziție, ceea ce necesită $9^9 / 8 \approx 48$ MB de memorie.
+
+Așa procedează prima dintre sursele anexate. Ea reține un bitset de vizitare pentru a evita duplicarea efortului. Distanțele însele le reține chiar în coada BFS-ului, împreună cu codul numeric al poziției. Coada însăși nu necesită multă memorie, pentru că numărul real de poziții distincte este $9! \approx \np{360000}$.
+
+Sursa folosește și aritmetică elementară pentru a simula mutările interschimbînd două cifre dintr-un număr în baza 9. Avantajul acestei implementări este că nu mai stocăm niciodată tabla propriu-zisă (matrice de $3 \times 3$).
+
+Ca detaliu de implementare, există 12 mutări posibile. Este bine să nu copiați cu seninătate codul, ci să căutați un mod de a le trata unitar. O metodă este să observăm că mutările orizontale interschimbă cifre vecine, iar cele verticale cifre aflate la 3 poziții distanță. Rezultă codul de mai jos (remarc și că am preferat să declar o constantă simbolică pentru 3).
+
+\begin{minted}{c}
+for (int i = 0; i < SIZE; i++) {
+  for (int j = 0; j < SIZE - 1; j++) {
+    move(state, SIZE * i + j, SIZE * i + j + 1, dist + 1);
+    move(state, SIZE * j + i, SIZE * j + SIZE + i, dist + 1);
+  }
+}
+\end{minted}
+
+\subsubsection*{Reprezentare în baza factorial}
+
+Reprezentarea de mai sus face o risipă enormă de memorie. Majoritatea numerelor pe 9 cifre în baza 9 \textbf{nu} corespund unor poziții reale, deoarece conțin cifre repetate. Ar fi fantastic să folosim memorie proporțională cu numărul real de poziții.
+
+Acest număr este $9!$ și trebuie să găsim o conversie de la orice permutare a mulțimii $\{0, 1, \dots, 8\}$ la un cod numeric. Acest cod se numește \textit{rang} și am tratat calculul său în capitolul \hyperref[chapter:ranking]{Rangul permutărilor și combinărilor}.
+
+Pe scurt, calculăm rangul unei permutări ca (7, 2, 4, 6, 5, 1, 8, 3, 0) întrebîndu-ne cîte permutări au rangul mai mic. Folosim ordinea naturală, lexicografică.
+
+\begin{itemize}
+  \item Există $7 \cdot 8!$ permutări care încep cu $0, 1, \dots, 6$.
+  \item Există $2 \cdot 7!$ permutări care încep cu (7, 0) și (7, 1).
+  \item Există $3 \cdot 6!$ permutări care încep cu (7, 2, 0), (7, 2, 1) și (7, 2, 3).
+  \item Există $4 \cdot 5!$ permutări care încep cu (7, 2, 4, $x$) pentru $x < 6$.
+\end{itemize}
+
+Așadar, evaluăm fiecare prefix al permutării. Cheia este să aflăm rapid pentru o valoare curentă $x$ cîte valori $y < x$ există la stînga lui $x$. Restul sînt doar adunări și înmulțiri. Pentru permutări de lungime $n$ mare, aflăm aceste răspunsuri folosind un AIB și obținem complexitatea $\bigoh(n \log n)$ pentru calculul rangului. Pentru Swap Game, $n = 9$ și putem folosi măști de biți pentru complexitatea $\bigoh(n)$.
+
+Programul rezultat este cam cu 33\% mai lent decît precedentul, deoarece codificarea pozițiilor este mai lentă. Dar el consumă mai puțin de 3 MB de memorie!
+
+
+\subsection{Problema Fixed Length Walk Queries (CSES)}
+\label{problem:fixed-length-walk-queries}
+
+\href{https://cses.fi/problemset/task/3357}{enunț}
+$\bullet$
+\hyperref[code:fixed-length-walk-queries]{sursă}
+
+Problema permite complexitatea $\bigoh(mn)$, deci putem încerca să tratăm pe rînd fiecare nod de start $s$. Vom calcula „ceva”, apoi vom răspunde la interogările care îl privesc pe $s$.
+
+Observăm din enunț și din exemple că problema nu cere neapărat drumuri simple. Avem voie să „pierdem timpul” vizitînd unele noduri de mai multe ori. Deci o primă idee ar fi să calculăm cele mai scurte drumuri din $s$. Dacă drumul minim $s \rightsquigarrow u$ are lungime 10, răspunsul va fi afirmativ pentru orice interogări $(s, u, 10 + 2k)$ cu $k \geq 0$. Putem face excesul de pași înainte și înapoi pe o muchie la alegere.
+
+Dar ajungem la o problemă de paritate. Nu putem proceda la fel dacă sîntem nevoiți să pierdem un număr impar de pași. Avem nevoie să calculăm, separat, cele mai scurte drumuri de lungime pară și respectiv impară.
+
+TODO: Figură cu graful $A-B-C-J-K-L$ și ciclul $C-D-E-F-G-H-I-C$. Cel mai scurt drum de lungime impară de la $A$ la $L$ are lungimea 5, iar cel mai scurt de lungime pară are lungimea 12. Nu există un drum de la $A$ la $L$ de lungime exact 10, chiar dacă el depășește distanța minimă 5.
+
+Așadar, pentru nodul de start fixat, $s$, dorim să aflăm distanțele minime pînă la celelalte noduri pe drumuri pare, respectiv impare. Cum procedăm? Și această problemă este una pe graf implicit, inspirat din graful original, dar diferit de acesta.
+
+Ori de cîte ori parcurgem o muchie, noi schimbăm paritatea distanței de la $s$. De asemenea, pentru fiecare nod vom calcula două valori. Acestea sînt indicii puternice că trebuie să dublăm nodurile, creînd un graf cu $2n$ noduri:
+
+\begin{itemize}
+  \item Fiecărui nod $u$ din graful original îi corespund $u_0$ și $u_1$ în graful implicit. Acestea simbolizează nodurile accesibile pe drumuri pare, respectiv impare din $s$ (mai exact, din $s_0$).
+  \item Fiecărei muchii $(u, v)$ din graful original îi corespund muchiile $(u_0, v_1)$ și $(u_1, v_0)$ în graful implicit. Acestea forțează schimbarea parității.
+\end{itemize}
+
+Dacă pe acest graf calculăm drumuri minime, observăm că din $s_0$ putem ajunge în orice nod $u_0$ doar pe un drum par și în $u_1$ doar pe un drum impar. După ce terminăm BFS-ul, condiția necesară și suficientă pentru ca răspunsul la o interogare $(s, u, x)$ să fie afirmativ este ca $d[u_{x \mod 2}] \leq x$.
+
+
+\subsection{Problema Three States (Codeforces)}
+\label{problem:three-states}
+
+\href{https://codeforces.com/contest/590/problem/C}{enunț}
+$\bullet$
+\hyperref[code:three-states]{sursă}
+
+Problema este un pic migăloasă, dar nu foarte grea. Este un exemplu tipic de 0-1 BFS: într-un stat sau între două state ne deplasăm cu costul 0, iar pe o stradă cu costul 1. Dar ne putem încurca în gestiunea muchiilor. De exemplu, traseul stat $\to$ stradă $\to$ stat nu are costul 2, ci costul 1. În fapt, ca și la algoritmul lui Lee, considerăm costul plătit în clipa în care intrăm în nod.
+
+Pornim pe rînd cîte un Lee din fiecare stat. Nu contează din ce pătrat anume, căci distanțele în interiorul țării vor fi 0, iar cele în afara țării nu depind de punctul de pornire.
+
+Apoi, căutăm celula din matrice care minimizează suma distanțelor pînă la cele trei puncte de pornire. Acel punct poate fi:
+
+\begin{itemize}
+  \item O celulă dintr-un stat, caz în care strada are formă liniară.
+
+  \item O celulă de tip stradă, caz în care rețeaua de străzi va avea formă de stea. În acest caz trebuie să scădem 2 din suma distanțelor, deoarece am socotit această celulă de trei ori, dar o folosim o singură dată.
+\end{itemize}
+
+Ce trebuie să reținem din această problemă: BFS-ul se descurcă cu o coadă ordonată, iar Dijkstra are nevoie de un heap (\textit{priority queue}). La 0-1 BFS încă ne este suficientă o coadă, pentru că o putem menține ordonată cîtă vreme inserăm la capătul potrivit.
+
+
+\subsection{Problema Barbar (Infoarena)}
+\label{problem:barbar}
+
+\href{https://infoarena.ro/problema/barbar}{enunț}
+$\bullet$
+\hyperref[code:barbar]{sursă}
+
+Problema amintește puțin de problema Monsters, discutată anterior, în sensul că ne ajută dacă aflăm, pentru fiecare celulă, care este distanța minimă pînă la orice dragon. Ca și la Monsters, tratăm acest pas cu un BFS multisursă din toți dragonii. Astfel calculăm pentru fiecare celulă $(i, j)$ o valoare $d_{i,j}$.
+
+Mai departe, dorim să găsim o cale pentru barbar care poate avea orice lungime, dar trebuie să maximizeze valoarea minimă de pe cale. Un prim mod de a rezolva problema este cu o căutare binară. Pentru un $k$ ales, dorim să aflăm dacă există un drum de la sursă la destinație care să folosească doar celule cu $d_{i,j} \geq k$. Deci facem un BFS care poate explora doar astfel de celule. Complexitatea este $\bigoh(RC \log RC)$.
+
+Iată și o soluție care folosește un singur BFS. Să pornim cu distanța din celula de start a barbarului. Dat fiind că ne aflăm deja la acea distanță de un dragon, răspunsul nu poate fi mai mare. Fie această valoare $k$. Acum pornim un BFS care explorează doar celule cu $d_{i,j} \geq k$. Dacă ajungem la ieșire, desigur răspunsul este $k$. Dar dacă nu? Înseamnă că trebuie să facem o concesie, trebuie să ne apropiem la distanță $k-1$ de un dragon. Deci îl decrementăm pe $k$ și continuăm BFS-ul cu această nouă limită. După un număr de scăderi, vom ajunge la ieșire și putem tipări valoarea $k$ finală. Desigur, există și posibilitatea ca intrarea și ieșirea să fie deconectate, caz în care tipărim -1.
+
+Întrebarea este cum implementăm eficient acest algoritm? Prima mea idee a fost să reținem cîte o coadă pentru fiecare valoare posibilă a lui $d_{i,j}$. Pentru $k$-ul curent, dacă pe parcursul explorării întîlnim o distanță mai mică decît $k$, o punem în coada acelei distanțe, în speranța că nu va fi nevoie să pășim niciodată pe acea celulă. Dacă coada pentru $k$-ul curent se golește, trecem la procesarea cozii pentru $k-1$.
+
+Această soluție funcționează și obține complexitatea $\bigoh(RC)$, deoarece fiecare celulă trece o singură dată printr-o singură coadă. Dar ea este chinuitor de implementat. În schimb, să facem o observație crucială: valorile $d$ din două celule adiacente diferă prin cel mult 1. De exemplu, nu putem avea o celulă la distanță 3 de un dragon și alături o celulă la distanță 6. Dragonul care ajunge în prima celulă în trei mișcări va ajunge în cea de-a doua în patru mișcări! Aceasta este exact observația despre stratificarea distanțelor în BFS (nu uitați că valorile $d_{i,j}$ au fost calculate cu un BFS).
+
+Cu această informație, singurele distanțe pe care le putem întîlni pentru $k$-ul curent sînt:
+
+\begin{itemize}
+  \item distanțe $k$ sau mai mari decît $k$: punem celulele respective în coada curentă. Clarificăm că valorile pot să și crească, de exemplu dacă trecem printr-un „defileu” dintre doi dragoni ca să ajungem la o zonă fără dragoni. Relevant este că orice distanță cel puțin egală cu $k$ ne este permisă acum.
+  \item distanțe $k-1$: punem celulele în coada viitoare, de procesat cînd nu mai avem celule de primul tip.
+\end{itemize}
+
+Așadar, ne sînt suficiente două cozi. Mai mult, putem implementa algoritmul cu o singură coadă, împrumutată din algoritmul 0-1 BFS. Inserăm celulele cu distanța $k$ sau mai mare la începutul cozii, iar pe cele cu distanța $k-1$ la sfîrșitul cozii.
+
+
+\subsection{Problema Shortest Path (Codeforces)}
+\label{problem:shortest-path}
+
+\href{https://codeforces.com/contest/59/problem/E}{enunț}
+$\bullet$
+\hyperref[code:shortest-path]{surse}
+
+Ideea teoretică este să reținem și ultimul pas prin care am ajuns într-un nod. Așadar, definim stări de tipul $\langle u, v \rangle$ cu semnificația „ne aflăm în nodul $v$ și am ajuns aici din nodul $u$”. Există $m$ stări, deoarece nu are sens să definim o stare $\langle u, v \rangle$ dacă nu există muchia $(u,v)$ pe care să călătorim.
+
+Între aceste stări putem face tranziții. Din $\langle u, v \rangle$ putem ajunge în $\langle v, w \rangle$ dacă tripletul $(u,v,w)$ nu este interzis.
+
+Stările și tranzițiile definesc, de fapt, un graf extins. Pe acest graf rulăm algoritmul BFS. La final, reconstituim soluția, de exemplu recursiv.
+
+\subsubsection*{Implementare minimalistă}
+
+Prima sursă este orientată spre brevitate, dar nu este prea eficientă. Menținem un \ccode{unordered_set} global de triplete ca să aflăm în $\bigoh(1)$ dacă o tranziție este permisă. Menținem distanțele calculate în BFS chiar într-o matrice de $n \times n$. Cînd explorăm o stare $\langle u, v \rangle$ și descoperim o nouă stare $\langle v, w \rangle$, în aceasta din urmă notăm informația că nodul anterior a fost $u$. Astfel putem reconstitui soluția.
+
+Sursa folosește $\bigoh(n^2)$ memorie, dar se poate mai bine.
+
+\subsubsection*{Implementare eficientă}
+
+A doua sursă stochează distanțele chiar pe muchii pentru a renunța la matricea de $n \times n$. Concret, citim și sortăm toate muchiile și toate tripletele. Apoi:
+
+\begin{itemize}
+  \item Lista de adiacență a nodului $u$ este indicele primei muchii care se referă la $u$. Astfel aflăm vecinii în ordine crescătoare.
+
+  \item Lista de continuări interzise pentru muchia $(u,v)$ este indicele primului triplet care are primele două cîmpuri $u$ și $v$. Astfel aflăm continuările interzise în ordine crescătoare.
+\end{itemize}
+
+La explorarea unei muchii $(u,v)$ accesibilă la distanța $d$, interclasăm lista de succesori $w$ ai lui $v$ cu lista de continuări interzise. Punem distanța $d+1$ doar pe muchiile care nu duc spre un nod interzis.
+
+Astfel obținem memorie $\bigoh(m + n + k)$, adică 5 MB în loc de 39 MB. Timpul scade de la 1 secundă la 0,4 secunde. Am chiar și o sursă mai veche, care folosește \href{https://codeforces.com/contest/59/submission/244230310}{doar 2,2 MB}, dar nu mai știu exact ce am făcut. \emoji{smiling-face-with-tear}
+
+\end{document}

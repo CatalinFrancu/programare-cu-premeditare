@@ -35,15 +35,6 @@ Există multe variante de implementare, dintre care am încercat trei:
 
 O problemă identică este \href{https://cses.fi/problemset/task/1671}{Shortest Routes I} (CSES).
 
-\subsection{Problema Monsters (CSES)}
-\label{problem:monsters}
-
-\href{https://cses.fi/problemset/task/1194}{enunț}
-$\bullet$
-\hyperref[code:monsters]{sursă}
-
-Problema se rezolvă direct cu algoritmul lui Lee. Singura (mică) dificultate este cum să găsim celulele în care eroul poate ajunge înaintea monștrilor. Soluția este să rulăm întîi un BFS multisursă din pozițiile monștrilor ca să aflăm, pentru fiecare celulă, timpul minim pînă cînd un monstru poate ajunge acolo. Apoi rulăm un BFS din poziția eroului, permițîndu-i să meargă doar pe acele celule în care poate ajunge mai repede decît monștrii.
-
 \subsection{Problema Shortest Routes II (CSES)}
 \label{problem:shortest-routes-2}
 
@@ -76,27 +67,6 @@ $\bullet$
 Problema este de Dijkstra cu o mică observație suplimentară. Putem menține pentru fiecare nod două valori: costul minim pentru a ajunge în acel nod folosind sau nefolosind reducerea. Rezultă cîteva întrebări despre implementare, în particular: ce ținem în \textit{priority queue}?
 
 \href{https://usaco.guide/problems/cses-1195-flight-discount/solution}{Ghidul USACO} menționează și o altă soluție elegantă. Pentru fiecare nod $u$ calculăm distanța minimă de la nodul $1$ la $u$ și distanța minimă de la $u$ la $n$. Pentru a doua categorie rulăm algoritmul lui Dijkstra din nodul $n$ pe graful transpus. Apoi, pentru fiecare muchie $e = (u,v)$ ne întrebăm: care ar fi costul dacă am folosi reducerea pe această muchie? Răspunsul este suma distanțelor de la $1$ la $u$, de la $v$ la $n$ și jumătate din costul muchiei $e$.
-
-\subsection{Problema Three States (Codeforces)}
-\label{problem:three-states}
-
-\href{https://codeforces.com/contest/590/problem/C}{enunț}
-$\bullet$
-\hyperref[code:three-states]{sursă}
-
-Problema este un pic migăloasă, dar nu foarte grea. Este un exemplu tipic de 0-1 BFS: într-un stat sau între două state ne deplasăm cu costul 0, iar pe o stradă cu costul 1. Dar ne putem încurca în gestiunea muchiilor. De exemplu, traseul stat $\to$ stradă $\to$ stat nu are costul 2, ci costul 1. În fapt, ca și la algoritmul lui Lee, considerăm costul plătit în clipa în care intrăm în nod.
-
-Pornim pe rînd cîte un Lee din fiecare stat. Nu contează din ce pătrat anume, căci distanțele în interiorul țării vor fi 0, iar cele în afara țării nu depind de punctul de pornire.
-
-Apoi, căutăm celula din matrice care minimizează suma distanțelor pînă la cele trei puncte de pornire. Acel punct poate fi:
-
-\begin{itemize}
-  \item O celulă dintr-un stat, caz în care strada are formă liniară.
-
-  \item O celulă de tip stradă, caz în care rețeaua de străzi va avea formă de stea. În acest caz trebuie să scădem 2 din suma distanțelor, deoarece am socotit această celulă de trei ori, dar o folosim o singură dată.
-\end{itemize}
-
-Ce trebuie să reținem din această problemă: BFS-ul se descurcă cu o coadă ordonată, iar Dijkstra are nevoie de un heap (\textit{priority queue}). La 0-1 BFS încă ne este suficientă o coadă, pentru că o putem menține ordonată cîtă vreme inserăm la capătul potrivit.
 
 \subsection{Problema Graph and Graph (Codeforces)}
 \label{problem:graph-and-graph}
@@ -277,38 +247,5 @@ if (nd[u].dist[su] == INFINITY) {
 \end{minted}
 
 Memoria necesară s-a dublat și chiar mai rău! Deci atenție la formularea exactă.
-
-\subsection{Problema Shortest Path (Codeforces)}
-\label{problem:shortest-path}
-
-\href{https://codeforces.com/contest/59/problem/E}{enunț}
-$\bullet$
-\hyperref[code:shortest-path]{surse}
-
-Ideea teoretică este să reținem și ultimul pas prin care am ajuns într-un nod. Așadar, definim stări de tipul $\langle u, v \rangle$ cu semnificația „ne aflăm în nodul $v$ și am ajuns aici din nodul $u$”. Există $m$ stări, deoarece nu are sens să definim o stare $\langle u, v \rangle$ dacă nu există muchia $(u,v)$ pe care să călătorim.
-
-Între aceste stări putem face tranziții. Din $\langle u, v \rangle$ putem ajunge în $\langle v, w \rangle$ dacă tripletul $(u,v,w)$ nu este interzis.
-
-Stările și tranzițiile definesc, de fapt, un graf extins. Pe acest graf rulăm algoritmul BFS. La final, reconstituim soluția, de exemplu recursiv.
-
-\subsubsection*{Implementare minimalistă}
-
-Prima sursă este orientată spre brevitate, dar nu este prea eficientă. Menținem un \ccode{unordered_set} global de triplete ca să aflăm în $\bigoh(1)$ dacă o tranziție este permisă. Menținem distanțele calculate în BFS chiar într-o matrice de $n \times n$. Cînd explorăm o stare $\langle u, v \rangle$ și descoperim o nouă stare $\langle v, w \rangle$, în aceasta din urmă notăm informația că nodul anterior a fost $u$. Astfel putem reconstitui soluția.
-
-Sursa folosește $\bigoh(n^2)$ memorie, dar se poate mai bine.
-
-\subsubsection*{Implementare eficientă}
-
-A doua sursă stochează distanțele chiar pe muchii pentru a renunța la matricea de $n \times n$. Concret, citim și sortăm toate muchiile și toate tripletele. Apoi:
-
-\begin{itemize}
-  \item Lista de adiacență a nodului $u$ este indicele primei muchii care se referă la $u$. Astfel aflăm vecinii în ordine crescătoare.
-
-  \item Lista de continuări interzise pentru muchia $(u,v)$ este indicele primului triplet care are primele două cîmpuri $u$ și $v$. Astfel aflăm continuările interzise în ordine crescătoare.
-\end{itemize}
-
-La explorarea unei muchii $(u,v)$ accesibilă la distanța $d$, interclasăm lista de succesori $w$ ai lui $v$ cu lista de continuări interzise. Punem distanța $d+1$ doar pe muchiile care nu duc spre un nod interzis.
-
-Astfel obținem memorie $\bigoh(m + n + k)$, adică 5 MB în loc de 39 MB. Timpul scade de la 1 secundă la 0,4 secunde. Am chiar și o sursă mai veche, care folosește \href{https://codeforces.com/contest/59/submission/244230310}{doar 2,2 MB}, dar nu mai știu exact ce am făcut. \emoji{smiling-face-with-tear}
 
 \end{document}
