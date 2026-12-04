@@ -1,0 +1,145 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Probleme}
+
+\subsection{Problema Course Schedule (CSES)}
+\label{problem:course-schedule}
+
+\href{https://cses.fi/problemset/task/1679}{enunț}
+$\bullet$
+\hyperref[code:course-schedule]{surse}
+
+Problema este educațională de sortare topologică. Includ surse cu cei doi algoritmi studiați.
+
+
+\subsection{Problema Fox and Names (Codeforces)}
+\label{problem:fox-and-names}
+
+\href{https://codeforces.com/contest/510/problem/C}{enunț}
+$\bullet$
+\hyperref[code:fox-and-names]{sursă}
+
+Problema ne cere să reordonăm literele alfabetului (să găsim o permutare a lor) astfel încît cuvintele date la intrare să devină ordonate. Ca în orice dicționar, ce aflăm dintr-o pereche de cuvinte consecutive, să spunem \textit{abracadabra} și \textit{abac}? Aflăm ordinea literelor care constituie prima diferență între cele două cuvinte. În exemplul ales, prima diferență este pe poziția a treia, deci aflăm că în soluție \textit{r} trebuie așezat înaintea lui \textit{a}.
+
+Exact acest gen de cerințe știe să le rezolve sortarea topologică. Ia naștere un graf implicit în care nodurile sînt litere (deci există 26 de noduri), iar perechile ordonate sînt muchii. Din cele $n$ nume aflăm cel mult $n-1$ perechi ordonate. Apoi găsim o sortare topologică a literelor. Prin definiție, într-o sortare topologică muchiile merg spre dreapta, deci am ordonat corect perechile date.
+
+Există două cazuri particulare:
+
+\begin{enumerate}
+  \item Dacă primul cuvînt este prefix al celui de-al doilea, cum ar fi \textit{abc} și \textit{abcd}, nu apare nicio restricție. În orice reordonare a literelor cele două cuvinte sînt deja ordonate lexicografic.
+  \item Dacă al doilea cuvînt este prefix al primului, cum ar fi \textit{abcd} și \textit{abc}, problema nu admite soluție. În orice reordonare a literelor cele două cuvinte sînt ordonate invers lexicografic.
+\end{enumerate}
+
+Temă de gîndire: are sens să aflăm prima diferență între \textbf{fiecare} pereche de cuvinte? Ar rezulta un graf cu $C_n^2$ muchii, încă mic, dar este necesar? Sau nenecesar? Sau poate chiar să conducă la o soluție greșită?
+
+
+\subsection{Problema Book (Codeforces)}
+\label{problem:book}
+
+\href{https://codeforces.com/contest/1573/problem/C}{enunț}
+$\bullet$
+\hyperref[code:book]{surse}
+
+Problema se duce destul de direct spre sortarea topologică. Observăm că, dacă vrem să învățăm un capitol $v$ după un capitol $u$, atunci le putem învăța în aceeași trecere dacă $u < v$, altfel este nevoie de o trecere în plus. Problema se poate formaliza ca un graf orientat unde costul unei muchii $(u,v)$ este 0 dacă $u < v$ sau 1 dacă $u > v$. Astfel, trebuie:
+
+\begin{itemize}
+  \item Să tipărim -1 dacă graful nu poate fi sortat topologic (adică dacă conține vreun ciclu).
+  \item Altfel, să tipărim costul maxim al unei căi.
+\end{itemize}
+
+Problema se rezolvă cu sortare topologică și o valoare pentru fiecare nod $u$, care arată numărul de treceri necesar pentru a învăța capitolul $u$. Valoarea lui $u$ se calculează în funcție de valorile succesorilor.
+
+Pentru completitudine, am implementat sortarea topologică și cu DFS, și cu BFS.
+
+
+\subsection{Problema Directing Edges (Codeforces)}
+\label{problem:directing-edges}
+
+\href{https://codeforces.com/contest/1385/problem/E}{enunț}
+$\bullet$
+\hyperref[code:directing-edges]{sursă}
+
+Cînd ar putea problema să nu aibă soluție? Desigur, atunci cînd muchiile deja orientate formează un ciclu. Există algoritmi simpli de detecție a ciclurilor, de exemplu cu un singur DFS.
+
+Dar dacă muchiile deja orientate nu formează cicluri? Sper să aveți reflexul format că orice DAG admite o sortare topologică. Astfel, observația necesară este că putem face o sortare topologică doar pe muchiile orientate. Acum am dori să includem și muchiile neorientate și să le orientăm astfel încît să respecte sortarea topologică existentă. Dar acest lucru este simplu! Pentru orice muchie neorientată $(u, v)$, vom căuta pozițiile lui $u$ și $v$ în sortarea topologică și vom orienta muchia de la primul nod spre al doilea.
+
+Astfel, după orientarea tuturor muchiilor, toate muchiile vor merge de la stînga spre dreapta în sortarea topologică. De aceea, graful rezultat nu are cum să conțină cicluri, deci este un DAG.
+
+
+\subsection{Problema Course Schedule II (CSES)}
+\label{problem:course-schedule-2}
+
+\href{https://cses.fi/problemset/task/1757}{enunț}
+$\bullet$
+\hyperref[code:course-schedule-2]{sursă}
+
+Problema ne cere să găsim un mod de a sorta topologic graful astfel încît să ajungem cît mai repede la nodul 1. O abordare tentantă, dar greșită, este ca la orice moment să emitem nodul cel mai mic dintre cele disponibile (cele care nu mai au predecesori neemiși).
+
+Iată un contraexemplu: dacă $n = 3$ și singura muchie este $3 \to 1$, atunci inițial nodurile fără predecesori sînt 2 și 3. Dacă îl emitem întîi pe 2, obținem sortarea $2\ 3\ 1$, care nu este optimă. Sotarea optimă conform cerinței este $3\ 1\ 2$.
+
+Ce dorim noi este să emitem cît mai repede toate nodurile care împiedică emiterea nodului 1: predecesorii lui 1 și, recursiv, predecesorii acestora. Dar sortarea topologică în forma ei simplă nu ne ajută.
+
+Ne ajută, în schimb, să ne gîndim la problema inversă: dorim ca la dreapta lui 1 să fie cît mai multe noduri. Putem emite acolo orice noduri cu excepția predecesorilor lui 1. De fapt, aceasta induce o sortare topologică \textbf{pe graful transpus} (graful în care inversăm sensul tuturor muchiilor). În acest graf sortarea topologică chiar ne ajută, cu o modificare: la fiecare pas, emitem un nod din coadă, dar nu nodul 1, cît timp mai avem alternative. Notăm acest vector cu $R$, de la sortare topologică \textbf{răsturnată}.
+
+La final răsturnăm vectorul. Fie $S$ vectorul $R$ răsturnat. Atunci $S$ este o sortare topologică corectă pentru graful inițial. De ce? În $R$, toate muchiile grafului transpus merg de la stînga spre dreapta. Dar acestea sînt exact muchiile originale, inversate. Deci în $S$ toate muchiile originale vor merge de la stînga spre dreapta.
+
+Am rezolvat problema pentru nodul 1... dar cum procedăm la departajare cu nodurile 2, 3, etc.? Nodul 2 poate fi condiționat de 1 sau nu, așadar putem fi obligați să îl emitem pe 2 înaintea lui 1, după 1, sau independent de 1. Răspunsul este același: din „oferta” de noduri la pasul curent, evităm să îl emitem pe 1 și, dacă se poate, și pe 2. Generalizînd, la fiecare pas vom emite \textbf{nodul cel mai mare dintre cele disponibile}.
+
+Rezultă că nu mai putem folosi pentru implementare o coadă normală, ci avem nevoie de o coadă de priorități (un max-heap). Complexitatea devine $\bigoh(m + n \log n)$, deoarece fiecare nod trece prin coadă exact o dată.
+
+Demonstrația formală de corectitudine este inductivă. Includem doar o schiță. Trebuie să arătăm că fiecare nod apare cît de devreme se poate în $S$, așadar cît de tîrziu se poate în $R$. Pentru nodul 1, putem demonstra că algoritmul, înainte să emită nodul 1, chiar emite în $R$ toate nodurile cu excepția lui succesorilor lui 1 în graful transpus. Generalizînd, dacă presupunem că algoritmul a emis nodurile $1, 2, \dots, k - 1$ pe pozițiile optime în $R$, putem demonstra că el emite și nodul $k$ atît de tîrziu cît se poate, fără a încălca restricțiile impuse de muchiile din graful transpus.
+
+O problemă asemănătoare este \href{https://codeforces.com/contest/825/problem/E}{Minimal Labels} (Codeforces).
+
+
+\subsection{Problema Longest Flight Route (CSES)}
+\label{problem:longest-flight-route}
+
+\href{https://cses.fi/problemset/task/1680}{enunț}
+$\bullet$
+\hyperref[code:longest-flight-route]{sursă}
+
+Problema ne cere să găsim cea mai lungă cale de la nodul 1 la $n$ într-un DAG. Dat fiind că graful este aciclic, putem judeca problema recurent, fără să ajungem la raționamente circulare. Cea mai lungă cale de la nodul 1 la un nod $u$ este cu 1 mai lungă decît cea mai lungă cale de la nodul 1 la oricare dintre predecesorii lui $u$.
+
+Așadar, fiecare nod calculează recurența simplă:
+
+$$d_v = 1 + \max_{(u, v) \in E} d_u$$
+
+Calculăm aceste valori în ordinea în care emite nodurile algoritmul lui Kahn. Trebuie să avem grijă căci unele noduri pot fi inaccesibile din $u$. Răspunsul pentru $d_n$ poate fi neinițializat.
+
+De amorul artei, sursa anexată implementează raționamentul invers. Cea mai lungă cale de la un nod $u$ la $n$ este cu 1 mai lungă decît cea mai lungă cale de la oricare dintre succesorii lui $u$ la $n$. Pentru implementare, folosim algoritmul DFS și calculăm răspunsul pentru $u$ după ce revenim din toți succesorii lui $u$.
+
+
+\subsection{Problema Game Routes (CSES)}
+\label{problem:game-routes}
+
+\href{https://cses.fi/problemset/task/1681}{enunț}
+$\bullet$
+\hyperref[code:game-routes]{sursă}
+
+Și această problemă admite o formulă de recurență. Am gîndit deja soluția în termenii unei implementări cu DFS; de aceea, să definim numărul de drumuri de la un nod $u$ la $n$ în funcție de valorile succesorilor lui $u$:
+
+$$w[u] = \sum_{(u, v) \in E} w[v]$$
+
+Valoarea inițială este $w[n] = 1$, iar răspunsul este $w[1]$. Implementarea este elementară.
+
+
+\subsection{Problema Somnoros (RoAlgo Contest \#2)}
+\label{problem:somnoros}
+
+\href{https://kilonova.ro/problems/677}{enunț}
+$\bullet$
+\hyperref[code:somnoros]{sursă}
+
+Din punct de vedere asimptotic nu există algoritmi mai buni de $\bigoh(mn)$. Dar există diverse moduri de a atinge această complexitate, iar unele sînt mai eficiente decît altele.
+
+Putem, de exemplu, să facem cîte o parcurgere (DFS sau BFS) din fiecare nod de start ca să vedem la ce noduri putem ajunge. Dar pentru limitele date $mn = 10^{10}$, probabil prea lent. Intenția autorilor este ca \href{https://kilonova.ro/submissions/1224741}{o astfel de implementare} să obțină 28 de puncte.
+
+Este mai eficient să folosim natura aciclică a grafului. Atunci un nod $u$ poate ajunge în el însuși și în orice nod în care poate ajunge cel puțin un succesor al lui $u$. Dacă reținem întregul vector de accesibilitate pentru $u$, îl putem calcula ca OR-ul poziție cu poziție al vectorilor succesorilor lui $u$.
+
+Această abordare are constanta foarte bună, 1/64, întrucît poate stoca vectorul de accesibilitate pe un \ccode{bitset}. În schimb, memoria necesară este mare: $n^2$ biți, adică circa 312 MB. Totuși, limitele problemei permit acest consum.
+
+Într-o \href{https://kilonova.ro/submissions/1224007}{altă sursă}, ca încercare de optimizare, am alocat \ccode{bitset}-ul pentru fiecare nod $u$ doar la intrarea în nodul $u$ și l-am dealocat imediat ce ultimul predecesor l-a folosit. Astfel am încercat să reduc memoria. Economia este notabilă, dar nu uriașă (246 MiB în loc de 304 MiB consumați efectiv).
+
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{Sortare topologică}
+\label{chapter:top-sort}
+
+Sortarea topologică a unui graf orientat înseamnă să-i enumerăm cele $n$ noduri într-o ordine astfel încît toate muchiile să meargă doar de la stînga spre dreapta. Un exemplu intuitiv este graful de dependințe între noțiunile învățate la școală: geometria 2D este necesară pentru geometria 3D etc. \href{https://en.wikipedia.org/wiki/Topological_sorting}{Wikipedia} enumeră multe alte exemple.
+
+Un graf orientat admite o sortare topologică dacă și numai dacă este aciclic. Un astfel de graf se numește dag (engl. \textit{\textbf{d}irected \textbf{a}cyclic \textbf{g}raph}). Condiția este necesară deoarece, dacă graful conține un ciclu, atunci orice ordine în care enumerăm nodurile ciclului în sortare va face ca muchia dintre ultimul nod și primul să meargă spre stînga. Condiția este și suficientă, iar demonstrația este constructivă.
+
+Problema educațională \hyperref[problem:course-schedule]{Course Schedule} ne cere exact să sortăm topologic un graf orientat sau să raportăm dacă el conține un ciclu.
+
+Există doi algoritmi clasici, ambii în $\bigoh(m + n)$. Ambii necesită cod similar de lung, cu viteze și consumuri de memorie similare. Este bine să fiți familiari cu ambii, pentru că unele probleme se mulează mai bine peste unul dintre algoritmi.
+
+\section{Algoritmul lui Kahn}
+
+Acest algoritm este practic un BFS. Inițializăm o coadă cu nodurile cu grad la intrare 0. Acestea pot fi enumerate primele în sortarea topologică, în orice ordine. Explorăm graful, procesînd în mod repetat primul nod din coadă. Procesarea înseamnă să tipărim nodul și să incrementăm cîte un contor pe fiecare succesor al nodului, cu semnificația că acelui succesor i-am satisfăcut o cerință. Cînd contorul unui nod devine egal cu gradul său la intrare, îl introducem și pe el în coadă.
+
+Graful conține un ciclu dacă coada rămîne goală înainte să explorăm toate nodurile.
+
+\section{Algoritmul bazat pe DFS}
+
+Pornim un DFS dintr-un nod oarecare. La fiecare nivel recursiv al DFS-ului, la revenirea din descendenți adăugăm nodul curent la ordinea topologică. Dacă după încheierea DFS-ului mai există noduri nedescoperite, alegem la întîmplare unul dintre acestea și pornim un nou DFS. De remarcat că algoritmul produce o sortare topologică \textbf{inversă}.
+
+Puzzle: De ce nu este acceptabil să procedăm invers: să adăugăm nodul la ordinea topologică la intrarea în DFS, ca să obținem o ordine topologică normală?
+
+Graful conține un ciclu dacă DFS-ul încearcă, la orice moment, să viziteze un nod gri (un nod din stiva DFS).
+
+\section{Programare dinamică pe DAG-uri}
+
+Ultimele probleme din acest capitol au o temă comună. Trebuie să aflăm ceva despre fiecare nod dintr-un DAG: un număr de drumuri pînă la alt nod, o distanță de alt nod etc. Putem calcula aceste informații cu programare dinamică, cu condiția ca în momentul cînd procesăm nodul $u$ să avem deja informațiile calculate pentru toți predecesorii lui $u$. Soluția este să procesăm nodurile în ordinea dată de o sortare topologică.
+
+\end{document}

@@ -3,33 +3,6 @@
 
 \section{Probleme}
 
-\subsection{Problema Course Schedule (CSES)}
-\label{problem:course-schedule}
-
-\href{https://cses.fi/problemset/task/1679}{enunț}
-$\bullet$
-\hyperref[code:course-schedule]{surse}
-
-Problema este educațională de sortare topologică. Includ surse cu cei doi algoritmi studiați.
-
-\subsection{Problema Book (Codeforces)}
-\label{problem:book}
-
-\href{https://codeforces.com/contest/1573/problem/C}{enunț}
-$\bullet$
-\hyperref[code:book]{surse}
-
-Problema se duce destul de direct spre sortarea topologică. Observăm că, dacă vrem să învățăm un capitol $v$ după un capitol $u$, atunci le putem învăța în aceeași trecere dacă $u < v$, altfel este nevoie de o trecere în plus. Problema se poate formaliza ca un graf orientat unde costul unei muchii $(u,v)$ este 0 dacă $u < v$ sau 1 dacă $u > v$. Astfel, trebuie:
-
-\begin{itemize}
-  \item Să tipărim -1 dacă graful nu poate fi sortat topologic (adică dacă conține vreun ciclu).
-  \item Altfel, să tipărim costul maxim al unei căi.
-\end{itemize}
-
-Problema se rezolvă cu sortare topologică și o valoare pentru fiecare nod $u$, care arată numărul de treceri necesar pentru a învăța capitolul $u$. Valoarea lui $u$ se calculează în funcție de valorile succesorilor.
-
-Pentru completitudine, am implementat sortarea topologică și cu DFS, și cu BFS.
-
 \subsection{Problema Componente tare conexe (Infoarena)}
 \label{problem:ctc}
 
