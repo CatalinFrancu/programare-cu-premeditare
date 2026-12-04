@@ -40,7 +40,15 @@ Vom menține aceleași informații, dar global:
   \item un AIB peste vectorul de frecvențe ale frecvențelor.
 \end{itemize}
 
-Notă de implementare: putem stoca listele de adiacență și listele de interogări ca \ccode{vector} sau ca \ccode{list}, căci nu avem nevoie de acces aleatoriu. \href{https://codeforces.com/contest/375/submission/294270594}{Implementarea} cu \ccode{list} este considerabil mai lentă și consumă mai multă memorie.
+Note de implementare: putem stoca listele de adiacență și listele de interogări ca \ccode{vector} sau ca \ccode{list}, căci nu avem nevoie de acces aleatoriu. \href{https://codeforces.com/contest/375/submission/294270594}{Implementarea} cu \ccode{list} este considerabil mai lentă și consumă mai multă memorie.
+
+O posibilă optimizare este ca, în DFS-ul care calculează fiii \textit{heavy}, să și ștergem muchia spre părinte din lista de adiacență a fiecărui nod. Aceasta elimină o condiție din DFS-ul principal, ceea ce poate ajuta, dat fiind că el face $O(n \log n)$ apeluri.
+
+\subsubsection*{Optimizare}
+
+Putem reduce complexitatea la $\bigoh(n \log n)$ dacă renunțăm la AIB. În locul său, vom folosi un simplu vector $cnt$ în care $cnt[i]$ reține exact numărul de culori care au frecvența mai mare sau egală cu $i$. Putem actualiza acest vector în $\bigoh(1)$ la adăugarea sau la ștergerea unui nod. De exemplu, cînd frecvența unei culori crește de la $f$ la $f+1$, trebuie doar să-l incrementăm pe $cnt[f + 1]$. Astfel notăm că a apărut o nouă culoare cu frecvența $f + 1$. Vectorul conține deja, de la aparițiile anterioare, contribuția acelei culori pe pozițiile $cnt[1 \dots f]$. Pentru ștergeri facem un raționament similar.
+
+Mulțumiri lui Horia pentru această idee frumoasă!
 
 
 \subsection{Problema Dominant Indices (Codeforces)}

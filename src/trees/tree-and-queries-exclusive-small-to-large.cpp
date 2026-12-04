@@ -4,8 +4,7 @@
 // Folosește o singură structură de date globală conținînd:
 //
 // 1. Frecvența fiecărei culori.
-// 2. Frecvențele frecvențelor („cîte culori au frecvența f?”).
-// 3. Un AIB peste (2) care permite sume pe sufix.
+// 2. Frecvențele frecvențelor („cîte culori au frecvența ≥ f?”).
 //
 // Funcționarea DFS-ului îi garantează fiecărui nod un moment cînd structura
 // conține doar informații despre subarborele acelui nod.
@@ -15,41 +14,6 @@
 const int MAX_NODES = 100'000;
 const int MAX_COLORS = 100'000;
 const int MAX_QUERIES = 100'000;
-
-struct fenwick_tree {
-  int v[MAX_NODES + 1];
-  int total;
-  int n;
-
-  void init(int n) {
-    this->n = n;
-  }
-
-  void add(int pos, int val) {
-    if (pos) {
-      total += val;
-      do {
-        v[pos] += val;
-        pos += pos & -pos;
-      } while (pos <= n);
-    }
-  }
-
-  int sum(int pos) {
-    int s = 0;
-    while (pos) {
-      s += v[pos];
-      pos &= pos - 1;
-    }
-    return s;
-  }
-
-  int suffix_sum(int pos) {
-    return (pos > n)
-      ? 0
-      : (total - sum(pos - 1));
-  }
-};
 
 struct query {
   int orig_index;
@@ -65,7 +29,7 @@ struct node {
 
 node nd[MAX_NODES + 1];
 int freq[MAX_COLORS + 1];
-fenwick_tree fen;
+int cnt_gte[MAX_NODES + 1];
 int sol[MAX_QUERIES];
 int n, q;
 
@@ -112,16 +76,23 @@ int size_dfs(int u, int parent) {
   return size;
 }
 
-void change_freq(int color, int delta) {
-  fen.add(freq[color], -1);
-  freq[color] += delta;
-  fen.add(freq[color], +1);
+void remove_subtree(int u) {
+  int old_f = freq[nd[u].color]--;
+  cnt_gte[old_f]--;
+  for (int v: nd[u].adj) {
+    remove_subtree(v);
+  }
 }
 
-void toggle_subtree(int u, int delta) {
-  change_freq(nd[u].color, delta);
+void inc_freq(int color) {
+  int new_f = ++freq[color];
+  cnt_gte[new_f]++;
+}
+
+void add_subtree(int u) {
+  inc_freq(nd[u].color);
   for (int v: nd[u].adj) {
-    toggle_subtree(v, delta);
+    add_subtree(v);
   }
 }
 
@@ -129,7 +100,7 @@ void dfs(int u) {
   for (int v: nd[u].adj) {
     if (v != nd[u].heavy) {
       dfs(v);
-      toggle_subtree(v, -1);
+      remove_subtree(v);
     }
   }
 
@@ -139,14 +110,14 @@ void dfs(int u) {
 
   for (int v: nd[u].adj) {
     if (v != nd[u].heavy) {
-      toggle_subtree(v, +1);
+      add_subtree(v);
     }
   }
 
-  change_freq(nd[u].color, +1);
+  inc_freq(nd[u].color);
 
   for (query q: nd[u].q) {
-    sol[q.orig_index] = fen.suffix_sum(q.min_freq);
+    sol[q.orig_index] = cnt_gte[q.min_freq];
   }
 }
 
@@ -159,7 +130,6 @@ void write_solution() {
 int main() {
   read_data();
   size_dfs(1, 0);
-  fen.init(n);
   dfs(1);
   write_solution();
 
