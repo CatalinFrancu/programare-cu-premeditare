@@ -16,6 +16,27 @@ Pentru algoritmul lui Kosaraju, subliniez că nu este nevoie de calculul explici
 
 De amorul artei, includ și o sursă pentru algoritmul lui Kosaraju cu structuri de date proprii. Ea transpune graful fără memorie suplimentară, este de peste două ori mai rapidă și consumă de 4 ori mai puțină memorie decît implementarea cu STL.
 
+\subsection{Problema Giant Pizza (CSES)}
+\label{problem:giant-pizza}
+
+\href{https://cses.fi/problemset/task/1684}{enunț}
+$\bullet$
+\hyperref[code:giant-pizza]{sursă}
+
+Problema este educațională, de 2-satisfiabilitate. Presupun că există multiple moduri de a dubla conceptual nodurile și de a trasa arce între ele. Am căutat un mod care să faciliteze:
+
+\begin{itemize}
+  \item identificarea celor două noduri corespunzătoare variabilei $x_u$ prin \ccode{yes(u)} și \ccode{no(u)};
+  \item identificarea perechii unui nod prin \ccode{neg(u)}.
+\end{itemize}
+
+Odată construit graful, ambii algoritmi de CTC se pretează la 2-SAT. Sursa inclusă folosește algoritmul lui Tarjan. La extragerea de pe stivă a unei componente tare conexe, algoritmul urmărește două lucruri:
+
+\begin{enumerate}
+  \item Dacă un nod \ccode{u} și perechea sa \ccode{neg(u)} se află în această componentă, atunci expresia nu poate fi satisfăcută.
+  \item Dacă perechea vreunui nod din componentă are o valoare impusă, atunci toate nodurile din componentă primesc valoarea complementară. Altfel, toate nodurile primesc valoarea \ccode{true}.
+\end{enumerate}
+
 \subsection{Problema Mr. Kitayuta's Technology (Codeforces)}
 \label{problem:mr-kitayuta-s-technology}
 
@@ -265,9 +286,9 @@ De fapt, să considerăm două noduri $u$ și $u'$ din aceeași componentă bico
 
 O tehnică cu care ne întîlnim ocazional simplifică grafurile care au costuri atît în noduri, cît și pe muchii. Tehnica este \textbf{dublarea nodurilor} și detaliile depind de la caz la caz. Pentru problema Regate, să creăm pentru fiecare nod $u$ o dublură, $u'$, legată doar de $u$ cu muchia $(u, u')$ de cost $r_u$. Toate muchiile astfel create vor fi punți. Rezultă că de acum încolo putem judeca algoritmul doar pe punți. Răspunsul pentru un nod $u$ este suma costurilor pentru legarea dublurii $u'$ de toate nodurile originale, folosind cea mai ieftină punte. La final, din sumă vom scădea $r_u$ deoarece $u'$ nu trebuie legat și de $u$.
 
-Mai departe, o idee destul de naturală este să procesăm punțile în ordinea costurilor. Ordonarea crescătoare nu pare să ducă nicăieri și iată de ce. Fie $e$ puntea de cost minim, fie acesta $c_e$. Atunci observăm că toate nodurile aflate de o parte a muchiei $e$ vor plăti cîte $c_e$ pentru a se conecta cu fiecare nod aflat de cealaltă parte a muchiei $e$ și viceversa. Apoi putem șterge muchia $e$ și putem trata separat cei doi subarbori. Aceasta este o abordare cu \textbf{conectivitate decrementală}, de obicei grea.
+Mai departe, o idee destul de naturală este să procesăm punțile în ordinea costurilor. Ordonarea crescătoare nu pare să ducă nicăieri și iată de ce. Fie $e$ puntea de cost minim, fie acesta $c_e$. Atunci observăm că toate nodurile aflate de o parte a muchiei $e$ vor plăti cîte $c_e$ pentru a se conecta cu fiecare nod aflat de cealaltă parte a muchiei $e$ și viceversa. Apoi putem șterge muchia $e$ și putem trata separat cei doi subarbori. Aceasta este o abordare cu \textbf{conexitate decrementală}, de obicei grea.
 
-Dar ea ne duce la ideea corectă: să inversăm operațiile, întrucît \textbf{conectivitatea incrementală} este ușor de gestionat cu structuri de mulțimi disjuncte! Să presupunem acum că $e$ este puntea de cost maxim $c_e$ și că ea unește componentele biconexe $C_1$ și $C_2$ Atunci nodurile din $C_1$ trebuie să se conecteze cu cele din $C_2$ cu costul unitar $c_e$, și viceversa, căci altă punte nu au la dispoziție.
+Dar ea ne duce la ideea corectă: să inversăm operațiile, întrucît \textbf{conexitatea incrementală} este ușor de gestionat cu structuri de mulțimi disjuncte! Să presupunem acum că $e$ este puntea de cost maxim $c_e$ și că ea unește componentele biconexe $C_1$ și $C_2$ Atunci nodurile din $C_1$ trebuie să se conecteze cu cele din $C_2$ cu costul unitar $c_e$, și viceversa, căci altă punte nu au la dispoziție.
 
 Mai interesant, de acum încolo nodurile din $C_1$ și din $C_2$ vor avea o soartă comună: următoarea punte mai ieftină care unește $C_1$ \textbf{sau} $C_2$ cu o componentă $C_3$ va fi folosită de nodurile din ambele componente. La acel moment nodurile din $C_1$ și $C_2$ vor plăti interconectarea cu $C_3$ și invers. Aici intervine deci operația de unificare a mulțimilor disjuncte.
 

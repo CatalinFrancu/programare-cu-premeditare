@@ -212,7 +212,7 @@ O rezolvare directă este similară cu problema Max Flow. Marcăm muchiile șter
 
 Iată și o altă rezolvare, care evită nevoia de a calcula LCA. Alegem o rădăcină oarecare (1). Cînd ștergem o muchie, marcăm nodul de adîncime mai mare ca șters. Acum definim un concept clasic: pentru orice nod $u$, fie $LMA(u)$ (engl. \textit{lowest marked ancestor}) cel mai de jos nod marcat pe calea de la $u$ la rădăcină, inclusiv.
 
-Pentru a răspunde la o interogare de conectivitate $(u,v)$, considerăm 4 cazuri:
+Pentru a răspunde la o interogare de conexitate $(u,v)$, considerăm 4 cazuri:
 
 \begin{enumerate}
   \item $LMA(u)$ și $LMA(v)$ sînt nedefinite. Atunci, desigur, calea este liberă și $u$ și $v$ sînt conectate.

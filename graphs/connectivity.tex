@@ -1,7 +1,7 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
 
-\chapter{Conectivitate}
+\chapter{Conexitate}
 \label{chapter:connectivity}
 
 \section{Componente tare conexe}
@@ -104,6 +104,16 @@ Observația crucială este că, dacă niciun nod din subarborele lui $u$ nu poat
 Pentru enumerarea efectivă a nodurilor din fiecare componentă, punem nodurile într-o stivă pe măsură ce le descoperim, dar \textbf{nu le scoatem din stivă} la revenirea din DFS. În schimb, cînd determinăm că un nod $u$ este punctul de intrare într-o CTC, atunci scoatem toate nodurile din stivă, pînă la $u$ inclusiv. Ele formează o CTC și le putem procesa după cum cere problema (de exemplu, le putem eticheta cu aceeași etichetă numerică).
 
 Acest algoritm generează componentele într-o ordine invers topologică a grafului $G^{SCC}$.
+
+\subsection{2-satisfiabilitate (2-SAT)}
+
+Problema 2-SAT ne cere să găsim valori pentru $n$ variabile booleene între care există un sistem de constrîngeri. În cazul general, cînd constrîngerile pot fi orice expresie logică, problema este NP-completă. 2-SAT este un caz particular în care trebuie să satisfacem simultan $m$ clauze și fiecare clauză este o disjuncție de două variabile simple.
+
+Vom urmări \href{https://en.wikipedia.org/wiki/2-satisfiability}{pagina Wikipedia} pentru exemple, pentru reducerea la calculul componentelor tare conexe și pentru algoritmul de construcție a unei soluții.
+
+Vom da ca exemplu și expresia $(x \lor x) \land (y \lor y) \land (\lnot x \lor \lnot y)$, care nu poate fi satisfăcută (primele două clauze spun că $x$ și $y$ trebuie alese, iar a treia spune că $x$ și $y$ nu pot fi alese simultan). Vom vedea ce fac algoritmii de CTC în acel caz.
+
+Problema educațională \hyperref[problem:giant-pizza]{Giant Pizza} include o implementare.
 
 \section{Componente biconexe, punți, puncte de articulație}
 

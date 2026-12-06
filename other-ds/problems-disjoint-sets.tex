@@ -21,7 +21,7 @@ Acest tip de operații poartă numele de \textbf{conexitate incrementală}. Obse
 
 Pădurile de mulțimi disjuncte sînt (așa cum le spune și numele) arbori. Structura reorganizează în permanență arborii pentru a-i comprima pe înălțime. Astfel ea obține complexitatea amortizată $\bigoh(\log^{*} n)$ per operație.
 
-O cerință fundamentală pentru ca DSF să se preteze la rezolvarea problemei este ca datele (oricare ar fi ele) să nu se mai deconecteze odată ce le-am conectat. DSF se aplică doar la conectivitatea incrementală, nu și la cea generalizată.
+O cerință fundamentală pentru ca DSF să se preteze la rezolvarea problemei este ca datele (oricare ar fi ele) să nu se mai deconecteze odată ce le-am conectat. DSF se aplică doar la conexitatea incrementală, nu și la cea generalizată.
 
 
 \subsection{Problema Unbelievable Array (Toph)}
@@ -212,7 +212,7 @@ Ultima operație rămasă de tratat este unificarea. Traducem fiecare afirmație
 $\bullet$
 \hyperref[code:matrice]{sursă}
 
-Dacă pornim de la raționamente de bază (BFS, Lee etc.), vom ajunge la concluzia că problema este una de conectivitate, nu de distanțe. Noi nu trebuie să găsim un drum de o lungime minimă, ci unul care să treacă prin valori cît mai mari.
+Dacă pornim de la raționamente de bază (BFS, Lee etc.), vom ajunge la concluzia că problema este una de conexitate, nu de distanțe. Noi nu trebuie să găsim un drum de o lungime minimă, ci unul care să treacă prin valori cît mai mari.
 
 Astfel ne poate veni ideea să procesăm valorile în ordine descrescătoare. Pe măsură ce „activăm” celulele respective din matrice, porțiuni tot mai mari devin circulabile. Pentru fiecare cale, noi dorim să răspundem la întrebarea: la ce moment (mai exact, prin adăugarea cărei valori) s-au interconectat cele două capete ale căii?
 
