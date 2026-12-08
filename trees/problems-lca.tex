@@ -44,7 +44,7 @@ Dacă distanța $u-v$ este impară, atunci răspunsul este 0. Dacă distanța es
 
   \item Dacă $u=v$, răspunsul este $n$.
 
-  \item Dacă $u$ și $v$ au adîncimi egale, atunci răspunsul este: mărimea subarborelui lui $LCA(u,v)$ minus mărimile subarborilor fiilor lui $LCA(u,v)$ care pornesc către $u$, respectiv către $v$.
+  \item Dacă $u$ și $v$ au adîncimi egale, atunci răspunsul este $n$ minus mărimile subarborilor fiilor lui $LCA(u,v)$ care pornesc către $u$, respectiv către $v$.
 
   \item Altfel, să presupunem că $u$ are adîncime mai mare decît $v$. Atunci nodul $w$ este undeva mai jos de LCA, mergînd către $u$. Răspunsul este: mărimea subarborelui lui $w$ minus mărimea subarborelui fiului lui $w$ care pornește către $u$.
 \end{enumerate}
