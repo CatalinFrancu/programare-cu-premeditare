@@ -10,19 +10,16 @@
 $\bullet$
 \hyperref[code:gold-transfer]{sursă}
 
-Atenție mare la garanția din enunț: $c_i > c_{p_i}$. Cu alte cuvinte, pentru orice operație de cumpărare trebuie să pornim din rădăcină spre nodul $u$ și să cumpărăm orice cantități disponibile, pînă satisfacem cererea.
+Atenție mare la garanția din enunț: $c_i > c_{p_i}$. Cu alte cuvinte, pentru orice operație de cumpărare trebuie să pornim din rădăcină spre nodul $u$ și să cumpărăm orice cantități disponibile, pînă satisfacem cererea sau pînă epuizăm calea.
 
-Cu timpul, nodurile de la rădăcină se vor goli, deci pare o idee bună să găsim rapid cel mai de jos strămoș care încă are aur disponibil. Dacă reușim să-l găsim în $\bigoh(f(n))$ (intenția problemei fiind $f(n) = \log n$), atunci complexitatea globală va fi $\bigoh(q \cdot f(n) + n)$. De ce? Din acel strămoș putem parcurge lanțul în jos pas cu pas, cumpărînd tot aurul disponibil, pînă satisfacem cererea. Fiecare nod poate fi golit cel mult o dată, iar ultimul nod din fiecare interogare poate păstra niște aur. De aceea, efortul total pentru parcurgerea lanțurilor este $\bigoh(n + q)$.
+Cu timpul, nodurile de la rădăcină se vor goli. De aceea, nu este o idee bună să repornim de la rădăcină pentru fiecare interogare. De exemplu, să considerăm un arbore degenerat (un lanț). După fiecare frunză nou adăugată, facem o cumpărătură în acea frunză și alegem cantitățile astfel încît în permanență să avem doar 2-3 noduri cu aur, aproape de frunză. Atunci efortul total va fi $\bigoh(qn)$.
 
-\subsubsection*{Detalii de implementare}
+Pentru o interogare despre un nod $u$, este nevoie să găsim rapid cel mai de jos strămoș care încă are aur disponibil. Putem face acest lucru cu \textit{binary lifting}. Pornind din $u$, urmăm în sus o combinație de părinți și \textit{jump pointers}, preferînd \textit{jump pointers}, dar evitînd să urcăm într-un nod gol.
 
-Arborele este dinamic, deci nu putem construi o liniarizare.
+Dar ce facem dacă golim un strămoș $x$? Este nevoie să coborîm în fiul lui $x$ care duce spre $u$. Nu avem acces la structura arborelui, deci abordările bazate pe liniarizare sau pe test de strămoș par sortite eșecului. Într-o primă tentativă de soluție, eu mențîneam o stivă cu pointerii urmați de la $u$ la $x$. Pe această stivă făceam backtracking, coborînd doar strictul necesar și urcînd din nou pînă la următorul nod cu aur.
 
-Am ales să accelerez urcarea în arbore cu \textit{binary lifting} cu doi pointeri, dar orice altă metodă este acceptabilă.
+Iată însă și o soluție mai simplă și mult mai rapidă: După ce golim nodul $x$ repornim din $u$ și facem o nouă căutare a unui strămoș cu aur, $y$. De ce este această metodă eficientă? Deoarece fiecare nod poate fi golit cel mult o dată. De aceea, pentru toate interogările facem cîte o primă urcare, plus cel mult încă $n$ urcări după golirea unui nod. Complexitatea totală este $\bigoh((n + q) \log n)$.
 
-Odată ce golim un nod, avem nevoie să coborîm în fiul său care duce spre nodul original. Am ales să  fac acest lucru cu o stivă, dar soluția este cam lentă (2x față de altele).
-
-Întrucît nu avem de ce să parcurgem toți fiii unui nod, nu avem nevoie de liste de adiacență, ci doar de pointeri la părinte.
 
 \subsection{Problema A and B and Lecture Rooms (Codeforces)}
 \label{problem:a-and-b-and-lecture-rooms}

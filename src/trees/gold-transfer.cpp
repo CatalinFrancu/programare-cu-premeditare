@@ -2,7 +2,6 @@
 
 const int MAX_NODES = 300'001;
 const int OP_ADD_NODE = 1;
-const int OP_BUY_GOLD = 2;
 
 struct node {
   int depth;
@@ -18,7 +17,6 @@ struct purchase {
 };
 
 node nd[MAX_NODES];
-int stack[MAX_NODES];
 int num_queries;
 
 int min(int x, int y) {
@@ -38,36 +36,26 @@ void read_node(int u) {
   nd[u].jump = equal ? p3 : p;
 }
 
-void buy_from_node(int u, int& demand, purchase& p) {
-  int bought = min(demand, nd[u].supply);
-  demand -= bought;
-  nd[u].supply -= bought;
-  p.amount += bought;
-  p.cost += (long long)bought * nd[u].cost;
+int topmost_non_empty(int u) {
+  while (u && nd[nd[u].parent].supply) {
+    u = nd[nd[u].jump].supply ? nd[u].jump : nd[u].parent;
+  }
+  return u;
 }
 
-purchase buy_from_path(int path_end, int demand) {
-  purchase result = { 0, 0 };
-  int ptr = 1;
-  stack[0] = path_end;
+purchase buy_from_path(int u, int demand) {
+  purchase p = { 0, 0 };
 
-  // Binary lifting după caz. Păstrează rezultatele pe stivă pentru a obține
-  // coborîrea în O(1) amortizat.
-  while (ptr && demand) {
-    int u = stack[ptr - 1];
-    if (u && nd[nd[u].jump].supply) {
-      stack[ptr++] = nd[u].jump;
-    } else if (u && nd[nd[u].parent].supply) {
-      stack[ptr++] = nd[u].parent;
-    } else {
-      buy_from_node(u, demand, result);
-      if (!nd[u].supply) {
-        ptr--;
-      }
-    }
+  while (demand && nd[u].supply) {
+    int v = topmost_non_empty(u);
+    int bought = min(demand, nd[v].supply);
+    demand -= bought;
+    nd[v].supply -= bought;
+    p.amount += bought;
+    p.cost += (long long)bought * nd[v].cost;
   }
 
-  return result;
+  return p;
 }
 
 void buy_gold() {
