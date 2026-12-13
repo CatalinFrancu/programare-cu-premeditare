@@ -371,6 +371,28 @@ void compute_all_phi() {
 Inițial, considerăm că fiecare număr este coprim cu toate numerele (inclusiv cu el însuși). Cînd considerăm un număr \ccode{i} pentru care încă avem egalitatea \ccode{phi[i] == i}, atunci \ccode{i} este prim. Doar pentru numerele prime, codul iterează prin toți multiplii și îi înmulțește cu \ccode{(i - 1) / i} (în practică, codul face o scădere pentru a evita o înmulțire). Rezultatul final este cel dorit: fiecare număr este înmulțit cu $\frac{p-1}{p}$ pentru fiecare factor prim $p$ al său.
 
 Complexitatea este $O(n \log \log n)$, deoarece avem de-a face cu \href{https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes}{suma inverselor numerelor prime}.
+
+\subsection{Suma peste divizori}
+
+$$\sum_{d|n} \varphi(d) = n$$
+
+De exemplu, $\varphi(1) + \varphi(2) + \varphi(5) + \varphi(10) = 1 + 1 + 4 + 4 = 10$.
+
+Iată \href{https://math.stackexchange.com/q/737422}{o demonstrație} elegantă. Partiționăm mulțimea $\{1, 2, \dots, n\}$ în submulțimi $A(d)$ astfel încît valoarea $x$ să aparțină mulțimii $A(\text{cmmdc}(x, n))$. Pentru $n = 10$ vom avea:
+
+\begin{enumerate}
+  \item $A(1) = \{1, 3, 7, 9\}$
+  \item $A(2) = \{2, 4, 6, 8\}$
+  \item $A(5) = \{5\}$
+  \item $A(10) = \{10\}$
+\end{enumerate}
+
+Acum vom arăta că $|A(d)| = \varphi(n / d)$. Într-adevăr, ce înseamnă că $x \in A(d)$? Prin definiție înseamnă că $\text{cmmdc}(x, n) = d$, de unde rezultă că $x / d$ este coprim cu $n / d$, căci altfel i-am putea găsi lui $x$ un divizor mai mare comun cu $n$ și l-am muta în acea mulțime. Și atunci cîte elemente are $A(d)$? Dintre toate valorile $kd$ cu $1 \leq k \leq n / d$, în $A(d)$ se află doar cele pentru care $k$ este coprim cu $n/d$. Prin definiție această cantitate este $\varphi(n / d)$.
+
+Pentru că mulțimile $A$ formează o partiție, suma cardinalelor lor este $n$. Pe de altă parte, cînd $d$ iterează prin divizorii lui $n$, și $n / d$ iterează prin aceleași valori. Așadar:
+
+$$n = \sum_{d|n} |A(d)| = \sum_{d|n} \varphi(n / d) = \sum_{d|n} \varphi(d)$$
+
 \section{Teorema lui Euler}
 
 \href{https://en.wikipedia.org/wiki/Euler\%27s_theorem}{Teorema lui Euler} este o generalizare a Micii teoreme a lui Fermat. Dacă $a$ și $n$ sînt întregi coprimi, atunci
