@@ -239,7 +239,7 @@ Dacă o submulțime este incorectă, înseamnă că trebuie să existe două \te
 
 O submulțime are \ccode{?} pe o poziție $k$ dacă toate elementele sale au \ccode{?} pe acea poziție. De aceea, vom precalcula pentru fiecare \textit{wildcard} o mască pe $l$ biți cu 1 pentru \ccode{?} și 0 pentru litere (avem nevoie de \ccode{__int128}). Atunci masca unei submulțimi de \textit{wildcards} este AND-ul pe biți al măștilor elementelor, iar numărul de \ccode{?} din masca submulțimii este populația acelei măști.
 
-Complexitatea totală este $\bigoh(n^2 \cdot l + 2^l + l \cdot nr)$.
+Complexitatea totală este $\bigoh(n^2 \cdot l + 2^n + l \cdot nr)$.
 
 
 \subsection{Problema Playing with GCD (SPOJ)}
