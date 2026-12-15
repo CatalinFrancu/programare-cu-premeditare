@@ -15,7 +15,7 @@ struct node {
 node n[MAX_NODES + 1];
 std::stack<int> st;  // stiva DFS
 std::vector<std::vector<int>> comps;
-int num_nodes, time;
+int num_nodes;
 
 void read_graph() {
   FILE* f = fopen("ctc.in", "r");
@@ -41,6 +41,7 @@ void pop_scc(int last) {
 }
 
 void dfs(int u) {
+  static int time = 0;
   n[u].time_in = n[u].low = ++time;
   n[u].on_stack = true;
   st.push(u);
